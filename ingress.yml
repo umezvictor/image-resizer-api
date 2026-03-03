@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hello-world
+  namespace: default
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: 'false'
+    kubernetes.io/tls-acme: 'true'
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - hello-world.eventsenta.com
+      secretName: hello-world
+  rules:
+    - host: hello-world.eventsenta.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: myapp-service
+                port:
+                  number: 80
